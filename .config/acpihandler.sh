@@ -51,12 +51,13 @@ jack/headphone)
 
     esac
     ;;
-video/brightnessup)
-    light -A 10
-    ;;
-video/brightnessdown)
-    light -U 10
-    ;;
+# moved to the awesome keybinds
+# video/brightnessup)
+#     light -A 10
+#     ;;
+# video/brightnessdown)
+#     light -U 10
+#     ;;
 esac
 
 # vim:set ts=4 sw=4 ft=sh et:

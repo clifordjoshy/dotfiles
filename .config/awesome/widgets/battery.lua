@@ -59,7 +59,7 @@ local function update_widget()
             layout = wibox.layout.fixed.horizontal,
             spacing = 10,
             {
-              image = "/usr/share/icons/Papirus-Dark/symbolic/status/battery-level-10-symbolic.svg",
+              image = "/usr/share/icons/Papirus/24x24/symbolic/status/battery-level-10-symbolic.svg",
               widget = wibox.widget.imagebox,
               forced_height = 50,
               forced_width = 60

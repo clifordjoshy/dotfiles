@@ -99,7 +99,6 @@ local get_widget_for_screen = function(screen)
       end
     end,
 
-
     _ddcutil_with_bus_number = function(self, args_str, handler, skip_retry)
       local _refetch_ddc_bus_number_and_run = function()
         local ddc_bus_cmd = string.format(
@@ -142,6 +141,14 @@ local get_widget_for_screen = function(screen)
     autostart = true,
     callback  = function() brightness_widget:force_refresh() end
   }
+
+  -- set up custom signals, called by the keybinds
+  awesome.connect_signal("brightness::increase::" .. screen.index, function(data)
+    brightness_widget:increase_brightness()
+  end)
+  awesome.connect_signal("brightness::decrease::" .. screen.index, function(data)
+    brightness_widget:decrease_brightness()
+  end)
 
   --- Adds mouse controls to the widget:
   --  - left click - max brightness

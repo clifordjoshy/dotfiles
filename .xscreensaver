@@ -1,5 +1,5 @@
 # XScreenSaver Preferences File
-# Written by xscreensaver-settings 6.16 for cliford on Sat Oct 10 12:53:08 2026.
+# Written by xscreensaver-settings 6.17 for cliford on Mon Nov  2 23:36:40 2026.
 # https://www.jwz.org/xscreensaver/
 
 timeout:	0:20:00
@@ -40,13 +40,13 @@ dialogTheme:	default
 settingsGeom:	5,37 987,394
 
 programs:								      \
-				xmatrix --root --small --mode binary	      \
-				  --no-trace --no-knock-knock --delay	      \
-				  89516 --density 40			    \n\
+				xmatrix --root --small --mode hex	      \
+				  --no-knock-knock --delay 89516	      \
+				  --density 36				    \n\
 				phosphor --root --scale 3 --ticks 1 --fg      \
 				  #ff7900				    \n\
 				pacman --root --delay 65323		    \n\
-  GL: 				deepstars --root			    \n\
+  GL: 				deepstars --root --speed 0.601		    \n\
 				loop --root				    \n\
   GL: 				unknownpleasures --root			    \n\
   GL: 				hextrail --root --speed 0.797 --no-wander     \

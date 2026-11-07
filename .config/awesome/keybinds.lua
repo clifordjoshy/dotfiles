@@ -188,10 +188,11 @@ local globalkeys = gears.table.join(
   awful.key({}, "XF86AudioNext", function() awful.spawn("playerctl next", false) end),
   awful.key({}, "XF86AudioStop", function() awful.spawn("playerctl stop", false) end),
 
-  -- outside xorg. managed with acpid
-  -- awful.key({}, "XF86MonBrightnessUp", function() awful.spawn("light -A 10", false) end),
-  -- awful.key({}, "XF86MonBrightnessDown", function() awful.spawn("light -U 10", false) end),
-
+  -- brightness can be controlled with acpid too. adding it here for multi monitor control
+  awful.key({}, "XF86MonBrightnessUp",
+    function() awesome.emit_signal("brightness::increase::" .. awful.screen.focused().index) end),
+  awful.key({}, "XF86MonBrightnessDown",
+    function() awesome.emit_signal("brightness::decrease::" .. awful.screen.focused().index) end),
   awful.key({}, "XF86TouchpadToggle", function() awful.spawn("touchpad_toggle", false) end),
   -- not the actual binding
   awful.key({}, "XF86Display", function() awful.spawn("touchpad_toggle", false) end),
