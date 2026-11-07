@@ -145,9 +145,11 @@ local get_widget_for_screen = function(screen)
   -- set up custom signals, called by the keybinds
   awesome.connect_signal("brightness::increase::" .. screen.index, function(data)
     brightness_widget:increase_brightness()
+    brightness_widget:force_refresh()
   end)
   awesome.connect_signal("brightness::decrease::" .. screen.index, function(data)
     brightness_widget:decrease_brightness()
+    brightness_widget:force_refresh()
   end)
 
   --- Adds mouse controls to the widget:
