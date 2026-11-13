@@ -6,9 +6,12 @@ local awful        = require("awful")
 local naughty      = require("naughty")
 local beautiful    = require("beautiful")
 local wibox        = require("wibox")
-local gears        = require("gears")
+local GLib         = require("lgi").GLib
 
--- Clock
+local timezones    = {
+  { label = "Kochi", tz = "Asia/Kolkata" },
+  { label = "Tampa", tz = "America/New_York" },
+}
 
 local clock_widget = wibox.widget {
   widget = wibox.layout.fixed.horizontal,
@@ -22,7 +25,37 @@ local clock_widget = wibox.widget {
   ), 1)
 }
 
--- Calendar stuff
+local tz_tooltip   = awful.tooltip {
+  objects = { clock_widget },
+  mode = "outside",
+  preferred_positions = { "bottom" },
+  preferred_alignments = { "back" },
+  bg = "#202020",
+  border_color = "#cdcdcd",
+  border_width = 1,
+  timer_function = function()
+    local lines = {}
+    for i, item in ipairs(timezones) do
+      local now = GLib.DateTime.new_now(GLib.TimeZone.new(item.tz))
+      local date_str = now:format("%a %d %b")
+      local time_str = now:format("%I:%M %p")
+      table.insert(lines, string.format(
+        "<span foreground='%s'>%d.</span>" ..
+        "<span foreground='%s'><b>%-5s</b> :</span> " ..
+        "<span foreground='%s'>%s</span>" ..
+        "<span foreground='%s'> &gt; </span>" ..
+        "<span foreground='%s'>%s</span>",
+        "#999999", i,
+        "#cdcdcd", item.label,
+        "#ff7730", date_str,
+        "#ab7367",
+        "#91c771", time_str
+      ))
+    end
+    return table.concat(lines, "\n")
+  end,
+  delay_show = 0.5,
+}
 local cal          = {
   week_start = 2 --monday
 }
@@ -92,7 +125,7 @@ function cal.show(month, year, scr)
   local text = table.concat(cal.build(month, year))
 
   if cal.notification then
-    local title = cal.notification_preset.title or nil
+    local title = nil
     naughty.replace_text(cal.notification, title, text)
     return
   end
@@ -117,6 +150,13 @@ function cal.prev() cal.move(-1) end
 function cal.next() cal.move(1) end
 
 clock_widget:connect_signal("mouse::leave", cal.hide)
+
+tz_tooltip:connect_signal("property::visible", function(t)
+  -- dont show tooltip if calendar is active
+  if t.visible and cal.notification ~= nil then
+    t.visible = false
+  end
+end)
 
 clock_widget:buttons(awful.util.table.join(
   awful.button({}, 3, function()
