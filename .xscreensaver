@@ -1,5 +1,5 @@
 # XScreenSaver Preferences File
-# Written by xscreensaver-settings 6.17 for cliford on Wed Nov 11 22:09:03 2026.
+# Written by xscreensaver-settings 6.17 for cliford on Wed Dec  2 17:54:09 2026.
 # https://www.jwz.org/xscreensaver/
 
 timeout:	0:20:00
@@ -14,7 +14,7 @@ splash:		True
 splashDuration:	0:00:05
 demoCommand:	xscreensaver-settings
 nice:		10
-fade:		True
+fade:		False
 unfade:		False
 fadeSeconds:	0:00:02
 ignoreUninstalledPrograms:False
@@ -28,16 +28,16 @@ grabVideoFrames:    False
 chooseRandomImages: False
 imageDirectory:	
 
-mode:		random-same
+mode:		random
 selected:	-1
 
 textMode:	program
 textLiteral:	XScreenSaver
 textFile:	
-textProgram:	fortune | cowsay -r
+textProgram:	fortune | cowsay -r -W100
 textURL:	https://en.wikipedia.org/w/index.php?title=Special:NewPages&feed=rss
 dialogTheme:	default
-settingsGeom:	5,37 987,394
+settingsGeom:	5,37 990,352
 
 programs:								      \
 				xmatrix --root --small --mode hex	      \
@@ -53,10 +53,10 @@ programs:								      \
 				  --no-spin				    \n\
 				pong --root --noise 0 --clock		      \
 				  --tv-brightness -39.718		    \n\
+				squiral --root --scale 3 --ncolors 255	    \n\
 -				blaster --root --delay 45161 --num_robots     \
 				  8 --num_lasers 4 --num_stars 24	    \n\
 -				bsod --root --delay 120 --no-systemd	    \n\
--				squiral --root				    \n\
 -				maze --root				    \n\
 - GL: 				superquadrics --root			    \n\
 -				attraction --root			    \n\

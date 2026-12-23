@@ -7,6 +7,7 @@ exclude .vim
 exclude node_modules
 exclude .git
 exclude .cfg
+exclude .local
 oc-cmd "code;icon:visual-studio-code"
 oc-cmd "xdg-open;icon:quickopen"
 dir "~"

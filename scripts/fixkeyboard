@@ -12,4 +12,6 @@ xmodmap -e "keycode 118 = Super_R Insert"
 xmodmap -e "keycode 112 = Up Prior"
 xmodmap -e "keycode 117 = Up Next"
 
-numlockx on
+# numlockx on
+
+exit 0
